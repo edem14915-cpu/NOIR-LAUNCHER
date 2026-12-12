@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.system.Os;
 import android.view.View;
 import android.widget.ImageButton;
+import java.io.File;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -31,6 +32,9 @@ import net.kdt.pojavlaunch.extra.ExtraConstants;
 import net.kdt.pojavlaunch.extra.ExtraCore;
 import net.kdt.pojavlaunch.extra.ExtraListener;
 import net.kdt.pojavlaunch.fragments.MainMenuFragment;
+import net.kdt.pojavlaunch.fragments.GamepadMapperFragment;
+import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
+import net.kdt.pojavlaunch.utils.FileUtils;
 import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment;
 import net.kdt.pojavlaunch.fragments.SelectAuthFragment;
 import net.kdt.pojavlaunch.instances.Instance;
@@ -60,6 +64,10 @@ public class LauncherActivity extends BaseActivity {
     private ProgressServiceKeeper mProgressServiceKeeper;
     private NotificationManager mNotificationManager;
     private static ActivityResultLauncher<String> mRequestPermissionLauncher;
+    private final ActivityResultLauncher<Object> mModInstallerLauncher =
+            registerForActivityResult(new OpenDocumentWithExtension("jar"), data -> {
+                if(data != null) Tools.launchModInstaller(this, data);
+            });
 
     /* Allows to switch from one button "type" to another */
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
@@ -82,8 +90,9 @@ public class LauncherActivity extends BaseActivity {
         FragmentManager manager = getSupportFragmentManager();
         if(!value || manager.isStateSaved()) return false;
         Fragment fragment = manager.findFragmentById(mFragmentView.getId());
-        // Allow starting the add account only from the main menu, should it be moved to fragment itself ?
-        if(!(fragment instanceof MainMenuFragment)) return false;
+        // Account selection is available from both the main menu and settings.
+        if(!(fragment instanceof MainMenuFragment)
+                && !(fragment instanceof LauncherPreferenceFragment)) return false;
 
         Tools.swapFragment(this, SelectAuthFragment.class, SelectAuthFragment.TAG, null);
         return false;
@@ -190,6 +199,7 @@ public class LauncherActivity extends BaseActivity {
         ProgressKeeper.addTaskCountListener((mProgressServiceKeeper = new ProgressServiceKeeper(this)));
 
         mSettingsButton.setOnClickListener(mSettingButtonListener);
+        setupSidebar();
         ProgressKeeper.addTaskCountListener(mProgressLayout);
         ExtraCore.addExtraListener(ExtraConstants.BACK_PREFERENCE, mBackPreferenceListener);
         ExtraCore.addExtraListener(ExtraConstants.SELECT_AUTH_METHOD, mSelectAuthMethod);
@@ -326,6 +336,47 @@ public class LauncherActivity extends BaseActivity {
     }
 
     /** Stuff all the view boilerplate here */
+
+    private void setupSidebar() {
+        findViewById(R.id.news_button).setOnClickListener(v ->
+                Tools.backToMainMenu(this));
+
+        findViewById(R.id.news_button).setOnLongClickListener(v -> {
+            Tools.swapFragment(this, GamepadMapperFragment.class,
+                    GamepadMapperFragment.TAG, null);
+            return true;
+        });
+
+        findViewById(R.id.social_media_button).setOnClickListener(v ->
+                Tools.openURL(this, getString(R.string.social_media_invite)));
+
+        findViewById(R.id.custom_control_button).setOnClickListener(v ->
+                startActivity(new Intent(this, CustomControlsActivity.class)));
+
+        findViewById(R.id.install_jar_button).setOnClickListener(v -> {
+            if (!ProgressLayout.ensureNoOngoingTasks(this)) return;
+            mModInstallerLauncher.launch(null);
+        });
+
+        findViewById(R.id.share_logs_button).setOnClickListener(v ->
+                Tools.shareLog(this));
+
+        findViewById(R.id.open_files_button).setOnClickListener(v -> {
+            Instance instance = Instances.loadSelectedInstance();
+            if (instance == null) {
+                Toast.makeText(this, R.string.no_instance, Toast.LENGTH_LONG).show();
+                return;
+            }
+
+            File gameDirectory = instance.getGameDirectory();
+            if (FileUtils.ensureDirectorySilently(gameDirectory)) {
+                Tools.openPath(this, gameDirectory, false);
+            } else {
+                Toast.makeText(this, R.string.gamedir_open_failed, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
     private void bindViews(){
         mFragmentView = findViewById(R.id.container_fragment);
         mSettingsButton = findViewById(R.id.setting_button);

@@ -8,164 +8,23 @@
     android:background="#09090D">
 
     <LinearLayout
-        android:id="@+id/noir_sidebar"
-        android:layout_width="155dp"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="8dp"
-        android:background="#111119"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="36dp"
-            android:gravity="center_vertical"
-            android:text="NOIR"
-            android:textColor="#B56BFF"
-            android:textSize="27sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.12"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="20dp"
-            android:gravity="center_vertical"
-            android:text="GAME LAUNCHER"
-            android:textColor="#777787"
-            android:textSize="9sp"
-            android:letterSpacing="0.12"/>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginVertical="5dp"
-            android:background="#30243D"/>
-
-        <com.kdt.mcgui.LauncherMenuButton
-            android:id="@+id/news_button"
-            style="@style/LauncherMenuButton.Universal"
-            android:layout_width="match_parent"
-            android:layout_height="29dp"
-            android:text="Главная"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#382052"
-            android:drawableStart="@drawable/ic_px_book"/>
-
-        <com.kdt.mcgui.LauncherMenuButton
-            android:id="@+id/social_media_button"
-            style="@style/LauncherMenuButton.Universal"
-            android:layout_width="match_parent"
-            android:layout_height="29dp"
-            android:text="Сообщество"
-            android:drawableStart="@drawable/ic_social_media"/>
-
-        <com.kdt.mcgui.LauncherMenuButton
-            android:id="@+id/custom_control_button"
-            style="@style/LauncherMenuButton.Universal"
-            android:layout_width="match_parent"
-            android:layout_height="29dp"
-            android:text="Управление"
-            android:drawableStart="@drawable/ic_px_gamepad"/>
-
-        <com.kdt.mcgui.LauncherMenuButton
-            android:id="@+id/install_jar_button"
-            style="@style/LauncherMenuButton.Universal"
-            android:layout_width="match_parent"
-            android:layout_height="29dp"
-            android:text="Установка JAR"
-            android:drawableStart="@drawable/ic_px_java_run"/>
-
-        <com.kdt.mcgui.LauncherMenuButton
-            android:id="@+id/share_logs_button"
-            style="@style/LauncherMenuButton.Universal"
-            android:layout_width="match_parent"
-            android:layout_height="29dp"
-            android:text="Журналы"
-            android:drawableStart="@drawable/ic_px_sharelog"/>
-
-        <com.kdt.mcgui.LauncherMenuButton
-            android:id="@+id/open_files_button"
-            style="@style/LauncherMenuButton.Universal"
-            android:layout_width="match_parent"
-            android:layout_height="29dp"
-            android:text="Файлы"
-            android:drawableStart="@drawable/ic_px_folder"/>
-
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="NOIR LAUNCHER  •  BETA"
-            android:textColor="#777787"
-            android:textSize="8sp"
-            android:padding="5dp"/>
-    </LinearLayout>
-
-    <LinearLayout
         android:id="@+id/noir_main_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="vertical"
-        android:padding="8dp"
-        app:layout_constraintStart_toEndOf="@id/noir_sidebar"
+        android:padding="10dp"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="30dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="ИГРАЙ. СОЗДАВАЙ. ИССЛЕДУЙ."
-                    android:textColor="#A855F7"
-                    android:textSize="9sp"
-                    android:letterSpacing="0.12"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Добро пожаловать в NOIR"
-                    android:textColor="#FFFFFF"
-                    android:textSize="15sp"
-                    android:textStyle="bold"/>
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="● ONLINE"
-                android:textColor="#72E6A0"
-                android:textSize="9sp"
-                android:padding="8dp"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1.0"
-            android:layout_marginTop="6dp"
+            android:layout_weight="1.5"
             android:orientation="vertical"
             android:gravity="center_vertical"
-            android:padding="10dp"
+            android:padding="18dp"
             android:background="@drawable/noir_banner_background">
 
             <TextView
@@ -173,39 +32,39 @@
                 android:layout_height="wrap_content"
                 android:text="MINECRAFT JAVA EDITION"
                 android:textColor="#BD83FF"
-                android:textSize="9sp"
+                android:textSize="11sp"
                 android:letterSpacing="0.15"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="8dp"
                 android:text="ТВОЙ МИР. ТВОИ ПРАВИЛА."
                 android:textColor="#FFFFFF"
-                android:textSize="19sp"
+                android:textSize="24sp"
                 android:textStyle="bold"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:text="Запускай любимые версии Minecraft Java на Android."
-                android:textColor="#B4B0C0"
-                android:textSize="9sp"/>
+                android:textColor="#D0C8DA"
+                android:textSize="11sp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="7dp"
+                android:layout_marginTop="10dp"
                 android:text="NOIR  /  YOUR ADVENTURE STARTS HERE"
-                android:textColor="#8D6AAE"
-                android:textSize="8sp"/>
+                android:textColor="#BD9BDA"
+                android:textSize="9sp"/>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="42dp"
-            android:layout_marginTop="6dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
@@ -223,18 +82,18 @@
 
             <ImageButton
                 android:id="@+id/edit_profile_button"
-                android:layout_width="48dp"
+                android:layout_width="52dp"
                 android:layout_height="match_parent"
-                android:layout_marginStart="7dp"
+                android:layout_marginStart="8dp"
                 android:background="#201B2B"
                 android:src="@drawable/ic_px_edit"
                 android:contentDescription="Профиль"/>
 
             <com.kdt.mcgui.MineButton
                 android:id="@+id/play_button"
-                android:layout_width="145dp"
+                android:layout_width="155dp"
                 android:layout_height="match_parent"
-                android:layout_marginStart="7dp"
+                android:layout_marginStart="8dp"
                 android:text="ИГРАТЬ"
                 android:textAllCaps="true"/>
         </LinearLayout>
@@ -242,42 +101,42 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1.0"
-            android:layout_marginTop="6dp"
+            android:layout_weight="0.8"
+            android:layout_marginTop="8dp"
             android:orientation="horizontal">
 
             <LinearLayout
+                android:id="@+id/noir_popular_versions_card"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:padding="8dp"
-                android:background="#15151D"
-                android:id="@+id/noir_popular_versions_card">
+                android:padding="12dp"
+                android:background="#15151D">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="ПОПУЛЯРНЫЕ ВЕРСИИ"
                     android:textColor="#B56BFF"
-                    android:textSize="9sp"
+                    android:textSize="11sp"
                     android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:text="Minecraft 1.21  •  Fabric"
                     android:textColor="#FFFFFF"
-                    android:textSize="9sp"/>
+                    android:textSize="11sp"/>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
+                    android:layout_marginTop="6dp"
                     android:text="Minecraft 1.20.1  •  Forge"
                     android:textColor="#B8B4C2"
-                    android:textSize="9sp"/>
+                    android:textSize="11sp"/>
             </LinearLayout>
 
             <View
@@ -285,47 +144,46 @@
                 android:layout_height="match_parent"/>
 
             <LinearLayout
+                android:id="@+id/noir_popular_mods_card"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:padding="8dp"
-                android:background="#15151D"
-                android:id="@+id/noir_popular_mods_card">
+                android:padding="12dp"
+                android:background="#15151D">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="ПОПУЛЯРНЫЕ МОДЫ"
                     android:textColor="#B56BFF"
-                    android:textSize="9sp"
+                    android:textSize="11sp"
                     android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:text="Sodium  •  Iris  •  JEI"
                     android:textColor="#FFFFFF"
-                    android:textSize="9sp"/>
+                    android:textSize="11sp"/>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
+                    android:layout_marginTop="6dp"
                     android:text="Открой раздел модов"
                     android:textColor="#B8B4C2"
-                    android:textSize="9sp"/>
+                    android:textSize="11sp"/>
             </LinearLayout>
         </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="14dp"
+            android:layout_height="16dp"
             android:gravity="center_vertical"
             android:text="NOIR LAUNCHER  •  MINECRAFT JAVA  •  ANDROID"
             android:textColor="#686575"
             android:textSize="8sp"/>
     </LinearLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
