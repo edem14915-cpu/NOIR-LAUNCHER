@@ -6,7 +6,7 @@
 	url = https://github.com/MojoLauncher/mojoexec
 [submodule "sdl"]
 	path = sdl
-	url = https://github.com/MojoLauncher/MojoSDL
+	url = https://github.com/MojoLauncher/MojoSDL.git
 [submodule "NoBlocklist"]
 	path = NoBlocklist
 	url = https://github.com/MojoLauncher/NoBlocklist
