@@ -7,7 +7,7 @@
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:statusBarColor">@color/background_status_bar</item>
         <item name="android:navigationBarColor">@color/background_app</item>
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
+        <item name="preferenceTheme">@style/NoirPreferenceTheme</item>
         <item name="android:textSize">@dimen/_12ssp</item>
         <item name="dialogCornerRadius">0dp</item>
         <item name="android:seekBarStyle">@style/MojoLauncher.SeekBar</item>
@@ -16,6 +16,31 @@
         <item name="switchStyle">@style/MojoLauncher.Switch</item>
         <item name="buttonStyle">@style/MojoLauncher.Button</item>
         <item name="android:buttonStyleToggle">@style/MojoLauncher.Button.Toggle</item>
+    </style>
+
+    <style name="NoirPreferenceTheme" parent="@style/PreferenceThemeOverlay.v14.Material">
+        <item name="colorAccent">@color/noir_purple</item>
+        <item name="android:colorAccent">@color/noir_purple</item>
+        <item name="colorControlActivated">@color/noir_purple_bright</item>
+        <item name="android:windowBackground">@color/noir_background</item>
+        <item name="android:textColorPrimary">@color/noir_text</item>
+        <item name="android:textColorSecondary">@color/noir_text_secondary</item>
+        <item name="preferenceStyle">@style/NoirPreferenceItem</item>
+        <item name="preferenceCategoryStyle">@style/NoirPreferenceCategory</item>
+        <item name="preferenceCategoryTitleTextAppearance">@style/NoirPreferenceCategoryTitle</item>
+        <item name="preferenceCategoryTitleTextColor">@color/noir_purple_bright</item>
+    </style>
+
+    <style name="NoirPreferenceItem" parent="@style/Preference.Material">
+        <item name="android:background">@drawable/noir_preference_card</item>
+    </style>
+
+    <style name="NoirPreferenceCategory" parent="@style/Preference.Category.Material"/>
+
+    <style name="NoirPreferenceCategoryTitle" parent="@style/TextAppearance.AppCompat.Body2">
+        <item name="android:textColor">@color/noir_purple_bright</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">12sp</item>
     </style>
 
     <style name="MojoLauncher.AppTheme" parent="MojoLauncher"/>

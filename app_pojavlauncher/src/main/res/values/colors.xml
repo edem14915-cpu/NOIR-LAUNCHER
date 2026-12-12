@@ -15,4 +15,12 @@
     <color name="primary_text">#FFFFFF</color>
     <color name="secondary_text">#B2B2B2</color>
     <color name="mg_error">#FF5449</color>
+
+    <color name="noir_background">#0B0B10</color>
+    <color name="noir_surface">#171720</color>
+    <color name="noir_surface_alt">#20202B</color>
+    <color name="noir_purple">#A855F7</color>
+    <color name="noir_purple_bright">#C084FC</color>
+    <color name="noir_text">#FFFFFF</color>
+    <color name="noir_text_secondary">#A1A1AA</color>
 </resources>
