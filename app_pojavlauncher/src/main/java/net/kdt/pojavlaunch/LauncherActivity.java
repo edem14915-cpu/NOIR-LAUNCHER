@@ -32,6 +32,7 @@ import net.kdt.pojavlaunch.extra.ExtraConstants;
 import net.kdt.pojavlaunch.extra.ExtraCore;
 import net.kdt.pojavlaunch.extra.ExtraListener;
 import net.kdt.pojavlaunch.fragments.MainMenuFragment;
+import net.kdt.pojavlaunch.fragments.NoirModAIFragment;
 import net.kdt.pojavlaunch.fragments.GamepadMapperFragment;
 import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
 import net.kdt.pojavlaunch.utils.FileUtils;
@@ -338,6 +339,30 @@ public class LauncherActivity extends BaseActivity {
     /** Stuff all the view boilerplate here */
 
     private void setupSidebar() {
+        View noirExpand = findViewById(R.id.noir_ai_expand);
+        View noirSubmenu = findViewById(R.id.noir_ai_submenu);
+
+        noirExpand.setOnClickListener(v -> {
+            boolean expanded = noirSubmenu.getVisibility() == View.VISIBLE;
+            noirSubmenu.setVisibility(expanded ? View.GONE : View.VISIBLE);
+            noirExpand.animate().rotation(expanded ? 0f : 180f).setDuration(180).start();
+        });
+
+        findViewById(R.id.noir_ai_button).setOnClickListener(v ->
+            Tools.swapFragment(this, NoirModAIFragment.class,
+                NoirModAIFragment.TAG, null));
+
+        findViewById(R.id.noir_ai_create_mod).setOnClickListener(v ->
+            Toast.makeText(this, "Mod Creator скоро появится", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.noir_ai_viewer).setOnClickListener(v ->
+            Toast.makeText(this, "3D Viewer скоро появится", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.noir_ai_projects).setOnClickListener(v ->
+            Toast.makeText(this, "Мои проекты скоро появятся", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.noir_ai_settings).setOnClickListener(v ->
+            Toast.makeText(this, "Настройки NOIR MOD AI скоро появятся", Toast.LENGTH_SHORT).show());
         findViewById(R.id.news_button).setOnClickListener(v ->
                 Tools.backToMainMenu(this));
 

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#09090D"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:id="@+id/noir_ai_header"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="NOIR MOD AI"
+            android:textColor="#B56BFF"
+            android:textSize="21sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Talk. Create. Play."
+            android:textColor="#888895"
+            android:textSize="11sp"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/noir_ai_messages_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="8dp"
+        app:layout_constraintTop_toBottomOf="@id/noir_ai_header"
+        app:layout_constraintBottom_toTopOf="@id/noir_ai_composer">
+
+        <LinearLayout
+            android:id="@+id/noir_ai_messages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="#21152F"
+                android:padding="14dp"
+                android:text="Привет! Я NOIR MOD AI. Помогу создавать Minecraft-моды, работать с 3D-моделями и разрабатывать проекты."
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/noir_ai_composer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="6dp"
+        android:background="#17131F"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <EditText
+            android:id="@+id/noir_ai_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:hint="Напиши сообщение..."
+            android:padding="10dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888895"
+            android:textSize="14sp"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLines="4"/>
+
+        <ImageButton
+            android:id="@+id/noir_ai_send"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="#7138A8"
+            android:src="@drawable/ic_px_sharelog"
+            android:contentDescription="Отправить"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

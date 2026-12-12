@@ -101,6 +101,68 @@
                     android:text="Установка JAR"
                     android:drawableStart="@drawable/ic_px_java_run"/>
 
+                <LinearLayout
+                    android:id="@+id/noir_ai_menu_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <com.kdt.mcgui.LauncherMenuButton
+                        android:id="@+id/noir_ai_button"
+                        style="@style/LauncherMenuButton.Universal"
+                        android:layout_width="0dp"
+                        android:layout_height="32dp"
+                        android:layout_weight="1"
+                        android:text="NOIR MOD AI"
+                        android:textColor="#B56BFF"/>
+
+                    <ImageButton
+                        android:id="@+id/noir_ai_expand"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_px_sliders"
+                        android:contentDescription="Раскрыть функции"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/noir_ai_submenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="12dp"
+                    android:visibility="gone">
+
+                    <com.kdt.mcgui.LauncherMenuButton
+                        android:id="@+id/noir_ai_create_mod"
+                        style="@style/LauncherMenuButton.Universal"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="Создать мод"/>
+
+                    <com.kdt.mcgui.LauncherMenuButton
+                        android:id="@+id/noir_ai_viewer"
+                        style="@style/LauncherMenuButton.Universal"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="3D Viewer"/>
+
+                    <com.kdt.mcgui.LauncherMenuButton
+                        android:id="@+id/noir_ai_projects"
+                        style="@style/LauncherMenuButton.Universal"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="Мои проекты"/>
+
+                    <com.kdt.mcgui.LauncherMenuButton
+                        android:id="@+id/noir_ai_settings"
+                        style="@style/LauncherMenuButton.Universal"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="Настройки ИИ"/>
+                </LinearLayout>
+
                 <com.kdt.mcgui.LauncherMenuButton
                     android:id="@+id/share_logs_button"
                     style="@style/LauncherMenuButton.Universal"
