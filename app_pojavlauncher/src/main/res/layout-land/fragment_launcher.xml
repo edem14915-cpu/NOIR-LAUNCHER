@@ -252,7 +252,8 @@
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:padding="8dp"
-                android:background="#15151D">
+                android:background="#15151D"
+                android:id="@+id/noir_popular_versions_card">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -289,7 +290,8 @@
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:padding="8dp"
-                android:background="#15151D">
+                android:background="#15151D"
+                android:id="@+id/noir_popular_mods_card">
 
                 <TextView
                     android:layout_width="wrap_content"

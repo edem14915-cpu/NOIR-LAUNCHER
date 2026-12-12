@@ -62,6 +62,14 @@ public class MainMenuFragment extends Fragment {
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
+        view.findViewById(R.id.noir_popular_versions_card)
+                .setOnClickListener(v -> mVersionSpinner.performClick());
+
+        view.findViewById(R.id.noir_popular_mods_card)
+                .setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                        SearchModFragment.class, SearchModFragment.TAG, null));
+
+
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.social_media_invite)));
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
