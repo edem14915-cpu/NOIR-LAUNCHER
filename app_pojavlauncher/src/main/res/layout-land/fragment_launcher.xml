@@ -166,7 +166,7 @@
             android:orientation="vertical"
             android:gravity="center_vertical"
             android:padding="10dp"
-            android:background="#191323">
+            android:background="@drawable/noir_banner_background">
 
             <TextView
                 android:layout_width="wrap_content"
